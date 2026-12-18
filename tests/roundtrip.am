@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Roundtrip" width="1080" height="1080" exportWidth="1080" exportHeight="1080" precompose="false" bgcolor="#ff101018" totalTime="2000000" fps="30" modifiedTime="1700000000000" amver="1028425" ffver="45" am="com.alightcreative.motion/5.0.273.1028425" retime="off">
+    <media uri="file:///storage/emulated/0/input.jpg" type="image/jpeg" width="1080" height="1080" />
+    <shape id="1" label="photo" startTime="0" endTime="2000000" fillType="media" fillImage="file:///storage/emulated/0/input.jpg" mediaFillMode="fill">
+        <transform>
+            <location>
+                <kf t="0" v="540.000000,540.000000" />
+                <kf t="1000000" v="600.000000,520.000000" e="easeOutCubic" />
+            </location>
+            <scale value="1.000000,1.000000" />
+            <rotation value="0.0" />
+            <opacity value="1.0" />
+        </transform>
+        <fillColor value="#ffffffff" />
+        <effect id="com.alightcreative.effects.brightness" brightness="0.08" />
+        <effect id="com.alightcreative.effects.vignette" amount="0.4" />
+    </shape>
+    <text id="2" startTime="0" endTime="2000000" mediaFillMode="fill">
+        <transform>
+            <location value="540.000000,900.000000" />
+            <scale value="1.000000,1.000000" />
+        </transform>
+        <text value="HELLO" size="140" color="#ffffffff" align="center" />
+    </text>
+    <nullobj id="3" startTime="0" endTime="2000000">
+        <transform>
+            <location value="540.000000,540.000000" />
+            <rotation value="5.0" />
+        </transform>
+    </nullobj>
+</scene>
