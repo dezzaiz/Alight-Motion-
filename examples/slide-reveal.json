@@ -1,0 +1,55 @@
+{
+  "name": "Slide Reveal",
+  "description": "Image slides in from the left, rotates slightly and settles while the title pops with a glow.",
+  "width": 1080,
+  "height": 1080,
+  "fps": 30,
+  "duration": 2.5,
+  "background": "#0b0b12ff",
+  "layers": [
+    {
+      "name": "photo",
+      "type": "image",
+      "src": "$INPUT",
+      "size": [900, 900],
+      "start": 0.0,
+      "end": 2.5,
+      "transform": {
+        "location": {"easing": "easeOutQuart", "keys": [[0.0, -300, 540], [0.75, 540, 540]]},
+        "rotation": {"easing": "easeOutQuart", "keys": [[0.0, -8.0], [0.75, -2.0], [2.5, 0.0]]},
+        "scale": {"keys": [[0.0, 1.0], [0.75, 1.0], [2.5, 1.06]]},
+        "opacity": {"keys": [[0.0, 0.0], [0.25, 1.0]]}
+      },
+      "effects": [
+        {"id": "saturation", "saturation": 1.1},
+        {"id": "contrast", "contrast": 1.05}
+      ]
+    },
+    {
+      "name": "title-shadow",
+      "type": "text",
+      "start": 0.55,
+      "end": 2.5,
+      "text": {"value": "ZAKA", "size": 190, "color": "#000000aa", "align": "center", "bold": true},
+      "transform": {
+        "location": [546, 886],
+        "scale": {"easing": "easeOutBack", "keys": [[0.55, 0.6], [0.95, 1.0]]},
+        "opacity": {"keys": [[0.55, 0.0], [0.75, 1.0]]}
+      },
+      "effects": [{"id": "blur", "radius": 8}]
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "start": 0.5,
+      "end": 2.5,
+      "text": {"value": "ZAKA", "size": 190, "color": "#ffffffff", "align": "center", "bold": true},
+      "transform": {
+        "location": [540, 880],
+        "scale": {"easing": "easeOutBack", "keys": [[0.5, 0.6], [0.9, 1.0]]},
+        "opacity": {"keys": [[0.5, 0.0], [0.7, 1.0]]}
+      },
+      "effects": [{"id": "glow", "amount": 0.35, "radius": 10}]
+    }
+  ]
+}

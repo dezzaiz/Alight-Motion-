@@ -1,0 +1,57 @@
+{
+  "name": "Zoom Punch",
+  "description": "Beat-synced punch-in zoom with shake, flash and grain - classic AM edit preset.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 2.0,
+  "background": "#000000ff",
+  "layers": [
+    {
+      "name": "base",
+      "type": "image",
+      "src": "$INPUT",
+      "size": [1080, 1920],
+      "start": 0.0,
+      "end": 2.0,
+      "transform": {
+        "location": {"keys": [[0.0, 540, 960], [0.28, 540, 960], [0.34, 552, 946], [0.55, 540, 960], [0.8, 540, 960]]},
+        "scale": {"easing": "easeOutCubic", "keys": [[0.0, 1.0], [0.3, 1.16], [0.42, 1.02], [0.55, 1.09], [0.8, 1.0], [2.0, 1.0]]},
+        "rotation": {"keys": [[0.0, 0.0], [0.3, -1.2], [0.62, 1.1], [2.0, 0.0]]},
+        "opacity": 1.0
+      },
+      "effects": [
+        {"id": "saturation", "saturation": 1.18},
+        {"id": "contrast", "contrast": 1.08},
+        {"id": "vignette", "amount": 0.45},
+        {"id": "grain", "amount": 0.035}
+      ]
+    },
+    {
+      "name": "flash",
+      "type": "solid",
+      "size": [1080, 1920],
+      "fill": "#ffffff",
+      "blend": "screen",
+      "start": 0.0,
+      "end": 0.6,
+      "transform": {
+        "location": [540, 960],
+        "opacity": {"easing": "easeOutQuad", "keys": [[0.0, 0.0], [0.26, 0.0], [0.3, 0.55], [0.45, 0.0]]}
+      }
+    },
+    {
+      "name": "shadowbars",
+      "type": "solid",
+      "size": [1080, 220],
+      "fill": "#000000aa",
+      "shape": "rect",
+      "start": 0.0,
+      "end": 2.0,
+      "transform": {
+        "location": [540, 110],
+        "opacity": 0.55
+      }
+    }
+  ]
+}

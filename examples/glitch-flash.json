@@ -1,0 +1,43 @@
+{
+  "name": "Glitch Flash",
+  "description": "Chromatic aberration, hard shake and white/invert strobes over the photo - the classic glitch transition.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 2.0,
+  "background": "#000000ff",
+  "layers": [
+    {
+      "name": "photo",
+      "type": "image",
+      "src": "$INPUT",
+      "size": [1080, 1920],
+      "start": 0.0,
+      "end": 2.0,
+      "transform": {
+        "location": {"keys": [[0.0, 540, 960], [0.2, 528, 952], [0.24, 556, 968], [0.28, 540, 960], [0.62, 540, 960]]},
+        "scale": {"keys": [[0.0, 1.0], [0.2, 1.05], [0.4, 1.0], [0.6, 1.08], [2.0, 1.0]]}
+      },
+      "effects": [
+        {"id": "chromatic", "chromatic": 10},
+        {"id": "contrast", "contrast": 1.22},
+        {"id": "saturation", "saturation": 1.3},
+        {"id": "grain", "amount": 0.05},
+        {"id": "vignette", "amount": 0.5}
+      ]
+    },
+    {
+      "name": "strobe",
+      "type": "solid",
+      "fill": "#ffffffff",
+      "blend": "screen",
+      "start": 0.0,
+      "end": 1.0,
+      "transform": {
+        "location": [540, 960],
+        "opacity": {"keys": [[0.0, 0.0], [0.18, 0.0], [0.2, 0.7], [0.22, 0.0], [0.36, 0.0], [0.38, 0.45], [0.4, 0.0], [0.58, 0.0], [0.6, 0.6], [0.62, 0.0]]}
+      },
+      "effects": [{"id": "invert", "amount": 0.0}]
+    }
+  ]
+}
